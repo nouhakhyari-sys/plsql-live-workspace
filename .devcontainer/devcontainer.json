@@ -1,0 +1,12 @@
+{
+  "name": "PL/SQL Live Workspace (HR)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [1521],
+  "portsAttributes": { "1521": { "label": "Oracle database", "onAutoForward": "silent" } },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md", "work/my_first_block.sql"] },
+    "vscode": { "extensions": ["oracle.sql-developer"] }
+  }
+}

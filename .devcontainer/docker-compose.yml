@@ -1,0 +1,32 @@
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/base:ubuntu
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces:cached
+    # the workspace shares the database network: the database is on localhost:1521
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: gvenzl/oracle-free:slim-faststart
+    restart: unless-stopped
+    environment:
+      ORACLE_PASSWORD: Admin2026
+      APP_USER: student
+      APP_USER_PASSWORD: Student2026
+    volumes:
+      - ../database/init:/container-entrypoint-initdb.d:ro
+      - ../database/hr:/opt/course:ro
+      - oradata:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+volumes:
+  oradata:
